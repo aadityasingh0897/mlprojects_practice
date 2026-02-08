@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>FWI Prediction</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f7f7f7; padding:30px; }
+        .card { background:white; padding:20px; border-radius:8px; max-width:640px; margin:auto; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+        h1 { margin-top:0; color:#333; }
+        .row { display:flex; gap:12px; margin-bottom:12px; }
+        .col { flex:1; display:flex; flex-direction:column; }
+        label { font-size:14px; margin-bottom:6px; font-weight:600; }
+        input[type="number"] { padding:8px; border:1px solid #ccc; border-radius:6px; font-size:14px; }
+        button { padding:10px 16px; background:#007bff; color:white; border:none; border-radius:6px; cursor:pointer; font-size:15px; }
+        button:hover { background:#0056b3; }
+        #result { margin-top:18px; font-weight:700; font-size:18px; color:#222; }
+        .flash { color:#d9534f; margin-bottom:12px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>FWI Prediction</h1>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flash">{{ messages[0] }}</div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="post" action="{{ url_for('predict_datapoint') }}">
+            <div class="row">
+                <div class="col">
+                    <label for="Temperature">Temperature</label>
+                    <input step="any" type="number" id="Temperature" name="Temperature" required />
+                </div>
+                <div class="col">
+                    <label for="RH">RH</label>
+                    <input step="any" type="number" id="RH" name="RH" required />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label for="Ws">Ws</label>
+                    <input step="any" type="number" id="Ws" name="Ws" required />
+                </div>
+                <div class="col">
+                    <label for="Rain">Rain</label>
+                    <input step="any" type="number" id="Rain" name="Rain" required />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label for="FFMC">FFMC</label>
+                    <input step="any" type="number" id="FFMC" name="FFMC" required />
+                </div>
+                <div class="col">
+                    <label for="DMC">DMC</label>
+                    <input step="any" type="number" id="DMC" name="DMC" required />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label for="ISI">ISI</label>
+                    <input step="any" type="number" id="ISI" name="ISI" required />
+                </div>
+                <div class="col">
+                    <label for="Classes">Classes</label>
+                    <input step="any" type="number" id="Classes" name="Classes" required />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label for="Region">Region</label>
+                    <input step="any" type="number" id="Region" name="Region" required />
+                </div>
+                <div class="col" style="align-self:flex-end;">
+                    <button type="submit">Predict</button>
+                </div>
+            </div>
+        </form>
+
+        <div id="result">
+            {% if prediction_text %}
+                {{ prediction_text }}
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
